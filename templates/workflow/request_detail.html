@@ -1,0 +1,71 @@
+{% extends "workflow/base.html" %}
+
+{% block title %}Request Detail{% endblock %}
+
+{% block content %}
+  <h2>Request Detail</h2>
+
+{% if is_reviewer_user %}
+  <p>
+    <a href="{% url 'review_queue' %}">← Back to Review Queue</a>
+  </p>
+{% endif %}
+
+  <p><strong>Title:</strong> {{ req.title }}</p>
+  <p><strong>Status:</strong> {{ req.get_status_display }}</p>
+  <p><strong>Created by:</strong> {{ req.created_by.username }}</p>
+  <p><strong>Created at:</strong> {{ req.created_at|date:"Y-m-d H:i" }}</p>
+
+  <h3>Description</h3>
+  <p>{{ req.description|linebreaks }}</p>
+
+{% if req.status == "PENDING" and is_reviewer_user %}
+  <h3>Reviewer Actions</h3>
+
+  <form method="post" action="{% url 'approve_request' req.id %}" style="margin-bottom: 10px;">
+    {% csrf_token %}
+    <label>Comment (optional)</label><br/>
+    <textarea name="comment" rows="3" cols="60"></textarea><br/>
+    <button type="submit">Approve</button>
+  </form>
+
+  <form method="post" action="{% url 'reject_request' req.id %}">
+    {% csrf_token %}
+    <label>Comment (optional)</label><br/>
+    <textarea name="comment" rows="3" cols="60"></textarea><br/>
+    <button type="submit">Reject</button>
+  </form>
+{% endif %}
+
+
+  <h3>Decision History</h3>
+
+  {% if decisions %}
+    <table border="1" cellpadding="6" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>By</th>
+          <th>Comment</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in decisions %}
+          <tr>
+            <td>{{ d.get_action_display }}</td>
+            <td>{{ d.actor.username }}</td>
+            <td>{{ d.comment|default:"—" }}</td>
+            <td>{{ d.timestamp|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No history available.</p>
+  {% endif %}
+
+  <!-- 🔼 END INSERT -->
+
+  <p><a href="{% url 'my_requests' %}">← Back to My Requests</a></p>
+{% endblock %}

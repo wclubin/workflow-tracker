@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Workflow Tracker{% endblock %}</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="{% url 'dashboard' %}">Workflow Tracker</a></h1>
+      <p style="margin: 4px 0;">
+         Logged in as <strong>{{ request.user.username }}</strong>
+      </p>
+
+<nav>
+  <a href="{% url 'dashboard' %}">Dashboard</a> |
+  <a href="{% url 'my_requests' %}">My Requests</a> |
+  <a href="{% url 'new_request' %}">Submit New</a>
+
+  {% if is_reviewer_user %}
+    | <a href="{% url 'review_queue' %}">Review Queue</a>
+  {% endif %}
+
+  |
+  <form method="post" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+      <hr />
+    </header>
+
+    {% block content %}{% endblock %}
+  </body>
+</html>

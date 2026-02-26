@@ -1,0 +1,32 @@
+{% extends "workflow/base.html" %}
+
+{% block title %}Review Queue{% endblock %}
+
+{% block content %}
+  <h2>Review Queue (Pending)</h2>
+
+  {% if requests %}
+    <table border="1" cellpadding="6" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Submitted By</th>
+          <th>Created</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in requests %}
+          <tr>
+            <td><a href="{% url 'request_detail' r.id %}">{{ r.title }}</a></td>
+            <td>{{ r.created_by.username }}</td>
+            <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+            <td>{{ r.get_status_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No pending requests right now.</p>
+  {% endif %}
+{% endblock %}

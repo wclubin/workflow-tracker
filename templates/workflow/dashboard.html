@@ -1,0 +1,13 @@
+{% extends "workflow/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <p>Logged in as <strong>{{ request.user.username }}</strong></p>
+
+  <h2>Welcome</h2>
+  <ul>
+    <li><a href="{% url 'new_request' %}">Submit a new request</a></li>
+    <li><a href="{% url 'my_requests' %}">View my requests</a></li>
+  </ul>
+{% endblock %}

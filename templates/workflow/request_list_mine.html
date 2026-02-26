@@ -1,0 +1,32 @@
+{% extends "workflow/base.html" %}
+
+{% block title %}My Requests{% endblock %}
+
+{% block content %}
+  <h2>My Requests</h2>
+
+  {% if requests %}
+    <table border="1" cellpadding="6" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in requests %}
+          <tr>
+            <td>
+              <a href="{% url 'request_detail' r.id %}">{{ r.title }}</a>
+            </td>
+            <td>{{ r.get_status_display }}</td>
+            <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>You haven’t submitted any requests yet.</p>
+  {% endif %}
+{% endblock %}
