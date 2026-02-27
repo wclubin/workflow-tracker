@@ -5,6 +5,7 @@ from django.db import models
 class Request(models.Model):
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"
+        NEEDS_REVISION = "NEEDS_REVISION", "Needs Revision"
         APPROVED = "APPROVED", "Approved"
         REJECTED = "REJECTED", "Rejected"
 
@@ -37,11 +38,13 @@ class RequestDecision(models.Model):
     class Action(models.TextChoices):
         SUBMITTED = "SUBMITTED", "Submitted"
         UPDATED = "UPDATED", "Updated"
+        RETURNED_FOR_REVISION = "RETURNED_FOR_REVISION", "Returned for Revision"
+        RESUBMITTED = "RESUBMITTED", "Resubmitted"
         APPROVED = "APPROVED", "Approved"
         REJECTED = "REJECTED", "Rejected"
 
     request = models.ForeignKey(Request, on_delete=models.CASCADE, related_name="decisions")
-    action = models.CharField(max_length=20, choices=Action.choices)
+    action = models.CharField(max_length=30, choices=Action.choices)
 
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     comment = models.TextField(blank=True)

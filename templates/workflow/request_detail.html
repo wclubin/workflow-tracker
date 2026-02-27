@@ -19,6 +19,16 @@
   <h3>Description</h3>
   <p>{{ req.description|linebreaks }}</p>
 
+
+{% if req.created_by == request.user and req.status == "NEEDS_REVISION" %}
+  <h3>Your Actions</h3>
+  <p>
+    <a href="{% url 'edit_request' req.id %}">Revise & Resubmit</a>
+  </p>
+
+{% endif %}
+
+
 {% if req.status == "PENDING" and is_reviewer_user %}
   <h3>Reviewer Actions</h3>
 
@@ -28,6 +38,13 @@
     <textarea name="comment" rows="3" cols="60"></textarea><br/>
     <button type="submit">Approve</button>
   </form>
+
+<form method="post" action="{% url 'return_for_revision' req.id %}" style="margin-bottom: 10px;">
+  {% csrf_token %}
+  <label>Comment (recommended)</label><br/>
+  <textarea name="comment" rows="3" cols="60"></textarea><br/>
+  <button type="submit">Return for Revision</button>
+</form>
 
   <form method="post" action="{% url 'reject_request' req.id %}">
     {% csrf_token %}
